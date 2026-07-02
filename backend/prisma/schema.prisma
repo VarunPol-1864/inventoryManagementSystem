@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Users {
+  id    Int     @id @default(autoincrement())
+  name  String
+  mobile String
+  password String 
+  orders Orders[] 
+}
+
+
+model Units{
+  id Int @id @default(autoincrement())
+  name String
+  items Items[]
+}
+
+model Categories{
+  id Int @id @default(autoincrement())
+  name String
+  items Items[]
+}
+
+model Items{
+  id Int @id @default(autoincrement())
+  name String
+  category_id Int
+  category Categories @relation(fields:[category_id],references:[id], onDelete: Cascade)
+  unit_id Int
+  unit Units @relation(fields:[unit_id],references:[id], onDelete: Cascade)
+  stockpurchases Stockpurchases[] 
+  
+}
+
+
+model Orders{
+  id Int @id @default(autoincrement())
+  date    DateTime  @db.Date
+  user_id Int
+  user Users @relation(fields:[user_id],references:[id],onDelete:Cascade)
+  stockpurchases Stockpurchases[]
+}
+
+model Stockpurchases{
+  id Int @id @default(autoincrement())
+  order_id Int
+  order Orders @relation(fields:[order_id],references:[id],onDelete:Cascade)
+  item_id Int
+  item Items @relation(fields:[item_id],references:[id],onDelete:Cascade)
+  unit String
+  quantity Float
+  rate Float
+  total Float
+}
+
+model EventDetails{
+  id Int @id @default(autoincrement())
+  event_date DateTime
+  event_time String
+  title String
+  menus String
+  expected_count Int
+  eventitems EventItems[]
+}
+
+
+model EventItems {
+  id           Int          @id @default(autoincrement())
+  item         String       // Snapshot of item.name (e.g., "Rice")
+  quantity     Int
+  unit         String       // Snapshot of item.unit.name (e.g., "Kg")
+  category     String       // Snapshot of item.category.name (e.g., "Grains")
+  event_id     Int
+  eventdetails EventDetails @relation(fields: [event_id], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* @layer components {
+  .btn-primary {
+    @apply bg-amber-200  text-black font-medium hover:bg-yellow-500 hover:text-white hover:font-bold py-2 px-4 m-2 w-50 text-xl rounded-3xl hover:shadow-black hover:shadow-sm border-0;
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #333;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+} */
+
+@layer components {
+  .btn-primary {
+    @apply bg-amber-200 text-black font-medium hover:bg-yellow-500 hover:text-white hover:font-bold py-2 px-4 m-2 w-50 text-xl rounded-3xl hover:shadow-black hover:shadow-sm border-0;
+  }
+
+  /* 🎨 GLOBAL AUTOFILL OVERRIDE */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    /* This forces your login card's background color (#fef9c3 is Tailwind's bg-yellow-100) */
+    -webkit-box-shadow: 0 0 0 1000px #fef9c3 inset !important;
+    /* This forces the text to remain readable */
+    -webkit-text-fill-color: #000000 !important;
+  }
+}
